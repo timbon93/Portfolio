@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>timbon93 — Roblox Developer</title>
+<meta name="description" content="timbon93 — Hungarian Luau developer with 5 years of experience. UI, main menus, complex and physics-based systems.">
+<meta name="theme-color" content="#0a0a0a">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --fg: #f2f2f2;
+    --dim: #8a8a8a;
+    --line: #262626;
+    --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--fg); color: var(--bg); }
+  a { color: inherit; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,10,10,.92);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  .logo { font-family: var(--mono); font-weight: 700; text-decoration: none; letter-spacing: .02em; }
+  .logo span { color: var(--dim); }
+  nav ul { display: flex; gap: 24px; list-style: none; font-family: var(--mono); font-size: 13px; }
+  nav ul a { text-decoration: none; color: var(--dim); transition: color .15s; }
+  nav ul a:hover { color: var(--fg); }
+
+  /* hero */
+  .hero { padding: 120px 0 96px; border-bottom: 1px solid var(--line); }
+  .tag {
+    font-family: var(--mono); font-size: 13px; color: var(--dim);
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 28px;
+  }
+  .dot { width: 8px; height: 8px; background: var(--fg); border-radius: 50%; animation: blink 2s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  h1 {
+    font-size: clamp(44px, 9vw, 104px);
+    line-height: .95; letter-spacing: -.04em; font-weight: 800;
+    text-transform: lowercase;
+  }
+  h1 .out { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+  .lead { max-width: 560px; margin-top: 28px; font-size: 18px; color: #cfcfcf; }
+  .cta { display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono); font-size: 14px; text-decoration: none;
+    padding: 12px 20px; border: 1px solid var(--fg);
+    transition: background .15s, color .15s;
+  }
+  .btn.solid, .btn:hover { background: var(--fg); color: var(--bg); }
+  .btn.solid:hover { background: transparent; color: var(--fg); }
+
+  /* sections */
+  section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 48px; }
+  .num { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; font-weight: 700; }
+
+  /* projects */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .card { background: var(--bg); padding: 32px; display: flex; flex-direction: column; gap: 14px; transition: background .2s, color .2s; }
+  .card:hover { background: var(--fg); color: var(--bg); }
+  .card:hover .meta, .card:hover p { color: #333; }
+  .card:hover .chip { border-color: var(--bg); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+  .card h3 { font-size: 24px; letter-spacing: -.02em; }
+  .card p { color: #bdbdbd; font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+  .chip { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); padding: 3px 10px; }
+  .card a.link { font-family: var(--mono); font-size: 13px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; }
+  .skills h4 { font-family: var(--mono); font-size: 13px; color: var(--dim); font-weight: 400; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .08em; }
+  .skills ul { list-style: none; }
+  .skills li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+  /* contact */
+  .contact { text-align: left; }
+  .big { font-size: clamp(32px, 6vw, 64px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .rows { margin-top: 40px; border-top: 1px solid var(--line); }
+  .row { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 15px; gap: 16px; }
+  .row span:first-child { color: var(--dim); }
+  .copy { background: none; border: 0; color: var(--fg); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+
+  footer { padding: 32px 0; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+
+  @media (max-width: 640px) {
+    nav ul { gap: 14px; }
+    .hero { padding: 80px 0 64px; }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">timbon93<span>.dev</span></a>
+    <ul>
+      <li><a href="#work">work</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag"><span class="dot"></span> available for work · 5 years of experience · 🇭🇺 Hungary</div>
+    <h1>luau<br><span class="out">developer</span></h1>
+    <p class="lead">
+      Hungarian developer with 5 years of experience. I build UIs, main menus and complex,
+      physics-heavy systems for Roblox. I'm part of the
+      <strong>HSR Games</strong> team. I've also worked on roleplay games, including FiveM servers.
+    </p>
+    <div class="cta">
+      <a class="btn solid" href="#work">see my work</a>
+      <a class="btn" href="#contact">contact me</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="work">
+    <div class="wrap">
+      <div class="head"><span class="num">01</span><h2>Projects</h2></div>
+      <div class="grid">
+        <article class="card">
+          <span class="meta">Team · Roblox</span>
+          <h3>HSR Games</h3>
+          <!-- TODO: írd le, mit csináltál te konkrétan -->
+          <p>A Hungarian State Railways simulation on Roblox. I work on it as part of the team.</p>
+          <div class="chips"><span class="chip">Luau</span><span class="chip">Simulation</span><span class="chip">Teamwork</span></div>
+          <a class="link" href="https://hsrgames.hu" target="_blank" rel="noopener">→ hsrgames.hu</a>
+        </article>
+        <article class="card">
+          <span class="meta">Roleplay · Roblox &amp; FiveM</span>
+          <h3>Roleplay games</h3>
+          <p>Development of roleplay games and building FiveM servers, from core systems to the details players notice.</p>
+          <div class="chips"><span class="chip">Roleplay</span><span class="chip">FiveM</span><span class="chip">Server setup</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="head"><span class="num">02</span><h2>What I do</h2></div>
+      <div class="skills">
+        <div>
+          <h4>UI</h4>
+          <ul><li>Main menus</li><li>Interfaces &amp; HUDs</li><li>UI scripting &amp; animation</li><li>Texture editing</li></ul>
+        </div>
+        <div>
+          <h4>Systems</h4>
+          <ul><li>Complex game systems</li><li>Physics-based systems</li><li>Vehicle / train systems</li><li>Roleplay &amp; FiveM servers</li></ul>
+        </div>
+        <div>
+          <h4>Languages &amp; tools</h4>
+          <ul><li>Luau (5 years)</li><li>Python</li><li>Basic 3D modeling</li><li>Hungarian &amp; English</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="head"><span class="num">03</span><h2>Contact</h2></div>
+      <p class="big">got a project?<br><span style="color:var(--dim)">let's talk.</span></p>
+      <div class="rows">
+        <div class="row"><span>discord</span><button class="copy" data-copy="timbon93">timbon93</button></div>
+        <div class="row"><span>roblox</span><a href="https://www.roblox.com/search/users?keyword=timbons93" target="_blank" rel="noopener">timbons93</a></div>
+        <div class="row"><span>github</span><a href="https://github.com/timbon93" target="_blank" rel="noopener">timbon93</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> timbon93 — made in Hungary, built by hand, no frameworks.</div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // Discord név másolása
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.dataset.copy;
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () {
+        b.textContent = 'copied!';
+        setTimeout(function () { b.textContent = t; }, 1200);
+      });
+    });
+  });
+</script>
+</body>
+</html>
